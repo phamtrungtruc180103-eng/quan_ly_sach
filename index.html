@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiệm Sách Nhóm 16</title>
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-badge">📚</span>
+          <span>Nhóm 16 Tiệm Sách</span>
+        </a>
+        <div class="header-actions">
+          <div class="nav-links">
+            <a href="cart.html" class="pill">Giỏ hàng</a>
+            <a href="checkout.html" class="pill">Thanh toán</a>
+          </div>
+          <div id="authLinks" class="nav-links">
+            <a href="login.html" class="pill">Đăng nhập</a>
+            <a href="register.html" class="pill">Đăng ký</a>
+          </div>
+          <div id="userArea" class="hidden nav-links">
+            <span class="pill">Xin chào, <span id="username"></span></span>
+            <button id="logoutBtn" class="btn btn-secondary btn-sm">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="panel-inner">
+          <h1 class="page-title">Cửa hàng sách</h1>
+          <p class="subtext">Tìm kiếm tức thời, lọc theo thể loại và sắp xếp theo giá / sách mới nhất.</p>
+
+          <div class="panel" style="background: rgba(255, 255, 255, 0.04); box-shadow:none; margin-bottom: 16px;">
+            <div class="panel-inner" style="padding: 14px 12px;">
+              <div class="form" style="grid-template-columns: 1fr; gap: 10px;">
+                <div class="field">
+                  <div class="label">Tìm kiếm</div>
+                  <input id="searchInput" class="input" placeholder="Nhập từ khóa (tên sách / tác giả)" />
+                </div>
+
+                <div class="grid-2" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+                  <div class="field">
+                    <div class="label">Thể loại</div>
+                    <select id="categorySelect" class="select">
+                      <option value="ALL">Tất cả</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <div class="label">Sắp xếp</div>
+                    <select id="sortSelect" class="select">
+                      <option value="newest">Sách mới nhất</option>
+                      <option value="priceAsc">Giá từ thấp đến cao</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button id="clearFiltersBtn" class="btn btn-secondary" type="button" style="width: 100%;">
+                  Xóa bộ lọc
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="booksGrid" class="book-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quick view modal -->
+    <div id="quickViewBackdrop" class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
+        <div class="modal-header">
+          <div>
+            <div id="quickViewTag" class="pill" style="display:inline-flex;">Xem nhanh</div>
+          </div>
+          <button id="quickViewCloseBtn" class="btn btn-secondary btn-sm" type="button">Đóng</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="grid-2" style="grid-template-columns: 0.85fr 1.15fr; gap: 14px; align-items: start;">
+            <div class="panel" style="background: rgba(255,255,255,0.04); box-shadow:none;">
+              <div class="panel-inner">
+                <div class="cover-wrap" style="border-radius: 14px;">
+                  <img id="quickViewCoverImg" alt="" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <h2 id="quickViewTitle" class="page-title" style="margin-top:0;"></h2>
+              <div id="quickViewAuthor" class="subtext" style="margin-top: 6px;"></div>
+              <div class="rating" style="margin: 10px 0 6px;">
+                <span id="quickViewStars" class="stars">★★★★★</span>
+                <span id="quickViewRatingText" class="pill" style="padding: 6px 10px;">0.0</span>
+              </div>
+              <div class="pill" style="display:inline-flex;">Giá: <span id="quickViewPriceText" style="margin-left:6px; font-weight:900;">0 ₫</span></div>
+              <div id="quickViewCategory" class="subtext" style="margin-top: 10px; font-weight:800;"></div>
+              <p id="quickViewDescription" class="subtext" style="margin-top: 10px; line-height: 1.5;"></p>
+
+              <div style="height: 12px;"></div>
+
+              <div class="form" style="grid-template-columns: 1fr; gap: 10px;">
+                <a id="quickViewDetailsLink" class="btn btn-secondary" href="#" style="text-align:center;">Xem chi tiết</a>
+                <button id="quickViewAddToCartBtn" class="btn btn-primary" type="button">Thêm vào giỏ hàng</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="src/js/pages/index.js"></script>
+  </body>
+</html>
+

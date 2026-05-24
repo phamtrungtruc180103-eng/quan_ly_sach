@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng ký - Nhóm 16 Tiệm Sách</title>
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-badge">📚</span>
+          <span>Nhóm 16 Tiệm Sách</span>
+        </a>
+        <div class="header-actions">
+          <div id="authLinks" class="nav-links">
+            <a href="login.html" class="pill">Đăng nhập</a>
+            <a href="register.html" class="pill">Đăng ký</a>
+          </div>
+          <div id="userArea" class="hidden nav-links">
+            <span class="pill">Xin chào, <span id="username"></span></span>
+            <button id="logoutBtn" class="btn btn-secondary btn-sm">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-inner">
+            <h1 class="page-title">Tạo tài khoản</h1>
+            <p class="subtext">Sử dụng email làm ID đăng nhập. Email trùng sẽ không được phép.</p>
+
+            <form id="registerForm" class="form" autocomplete="off">
+              <div class="field">
+                <div class="label">Họ tên</div>
+                <input class="input" name="fullName" placeholder="Ví dụ: Nguyễn Văn A" required />
+              </div>
+
+              <div class="field">
+                <div class="label">Email</div>
+                <input class="input" name="email" type="email" placeholder="ten@email.com" required />
+              </div>
+
+              <div class="field">
+                <div class="label">Mật khẩu</div>
+                <input class="input" name="password" type="password" placeholder="Tối thiểu 6 ký tự" required />
+              </div>
+
+              <div class="field">
+                <div class="label">Xác nhận mật khẩu</div>
+                <input class="input" name="confirmPassword" type="password" placeholder="Nhập lại mật khẩu" required />
+              </div>
+
+              <button class="btn btn-primary" type="submit">Đăng ký</button>
+
+              <p class="subtext" style="margin: 8px 0 0;">
+                Đã có tài khoản? <a href="login.html" class="pill" style="display:inline-block;">Đăng nhập ngay</a>
+              </p>
+            </form>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel-inner">
+            <h2 class="page-title" style="font-size:16px;">Lưu ý</h2>
+            <p class="subtext">Dữ liệu được lưu hoàn toàn trong <b>LocalStorage</b> để phục vụ bài demo.</p>
+            <div class="pill" style="margin-top:8px;">Email trùng: kiểm tra trực tiếp trong mảng users của LocalStorage</div>
+            <div class="pill" style="margin-top:8px;">Đăng nhập xong sẽ hiển thị tên ở Header</div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="src/js/pages/register.js"></script>
+  </body>
+</html>
+

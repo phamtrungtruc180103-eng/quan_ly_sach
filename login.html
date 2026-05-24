@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập - Nhóm 16 Tiệm Sách</title>
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-badge">📚</span>
+          <span>Nhóm 16 Tiệm Sách</span>
+        </a>
+        <div class="header-actions">
+          <div id="authLinks" class="nav-links">
+            <a href="login.html" class="pill">Đăng nhập</a>
+            <a href="register.html" class="pill">Đăng ký</a>
+          </div>
+          <div id="userArea" class="hidden nav-links">
+            <span class="pill">Xin chào, <span id="username"></span></span>
+            <button id="logoutBtn" class="btn btn-secondary btn-sm">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-inner">
+            <h1 class="page-title">Đăng nhập</h1>
+            <p class="subtext">Nhập email và mật khẩu để tiếp tục.</p>
+
+            <form id="loginForm" class="form" autocomplete="off">
+              <div class="field">
+                <div class="label">Email</div>
+                <input class="input" name="email" type="email" placeholder="ten@email.com" required />
+              </div>
+
+              <div class="field">
+                <div class="label">Mật khẩu</div>
+                <input class="input" name="password" type="password" placeholder="Nhập mật khẩu" required />
+              </div>
+
+              <button class="btn btn-primary" type="submit">Đăng nhập</button>
+
+              <p class="subtext" style="margin: 8px 0 0;">
+                Chưa có tài khoản? <a href="register.html" class="pill" style="display:inline-block;">Đăng ký ngay</a>
+              </p>
+            </form>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel-inner">
+            <h2 class="page-title" style="font-size:16px;">Mẹo</h2>
+            <p class="subtext">Nếu vừa đăng ký, hãy thử đăng nhập ngay (email trùng sẽ bị chặn).</p>
+            <div class="pill" style="margin-top:8px;">Tên người dùng hiển thị ở Header</div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="src/js/pages/login.js"></script>
+  </body>
+</html>
+

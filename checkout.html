@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thanh toán - Nhóm 16 Tiệm Sách</title>
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-badge">📚</span>
+          <span>Nhóm 16 Tiệm Sách</span>
+        </a>
+        <div class="header-actions">
+          <div class="nav-links">
+            <a href="cart.html" class="pill">Giỏ hàng</a>
+            <a href="checkout.html" class="pill">Thanh toán</a>
+          </div>
+          <div id="authLinks" class="nav-links">
+            <a href="login.html" class="pill">Đăng nhập</a>
+            <a href="register.html" class="pill">Đăng ký</a>
+          </div>
+          <div id="userArea" class="hidden nav-links">
+            <span class="pill">Xin chào, <span id="username"></span></span>
+            <button id="logoutBtn" class="btn btn-secondary btn-sm">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="panel-inner">
+          <h1 class="page-title">Xác nhận đơn hàng</h1>
+          <p class="subtext">Nhập thông tin giao hàng, áp mã giảm giá và chọn phương thức thanh toán.</p>
+
+          <div class="grid-2" style="grid-template-columns: 1.05fr 0.95fr;">
+            <div class="panel" style="background: rgba(255, 255, 255, 0.04); box-shadow:none;">
+              <div class="panel-inner">
+                <h2 class="page-title" style="font-size:16px;">Thông tin giao hàng</h2>
+                <div id="orderSuccess" class="hidden">
+                  <div class="pill" style="display:inline-flex; margin-bottom:10px; border-color: rgba(34,197,94,0.5); background: rgba(34,197,94,0.12);">
+                    Đặt hàng thành công
+                  </div>
+                  <div class="subtext" style="margin:0; font-weight:800;" id="orderSuccessText"></div>
+                  <a class="btn btn-secondary" href="index.html" style="margin-top:12px; width:100%; text-align:center;">Tiếp tục mua sách</a>
+                </div>
+                <form id="checkoutForm" class="form" autocomplete="off">
+                  <div class="field">
+                    <div class="label">Họ tên người nhận</div>
+                    <input class="input" name="shippingName" placeholder="Nhập họ tên" required />
+                  </div>
+                  <div class="field">
+                    <div class="label">Số điện thoại</div>
+                    <input class="input" name="shippingPhone" placeholder="Ví dụ: 09xxxxxxxx" required />
+                  </div>
+                  <div class="field">
+                    <div class="label">Địa chỉ</div>
+                    <textarea class="input" name="shippingAddress" placeholder="Nhập địa chỉ giao hàng" required></textarea>
+                  </div>
+
+                  <div class="field">
+                    <div class="label">Ghi chú (tuỳ chọn)</div>
+                    <textarea class="input" name="note" placeholder="Ví dụ: Giao giờ hành chính"></textarea>
+                  </div>
+
+                  <div style="height: 8px;"></div>
+
+                  <h2 class="page-title" style="font-size:16px;">Thanh toán</h2>
+
+                  <label class="pill" style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                    <input type="radio" name="paymentMethod" value="COD" checked />
+                    COD (Nhận hàng thanh toán)
+                  </label>
+
+                  <label class="pill" style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                    <input type="radio" name="paymentMethod" value="BANK" />
+                    Chuyển khoản ngân hàng
+                  </label>
+
+                  <label class="pill" style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                    <input type="radio" name="paymentMethod" value="MOMO" />
+                    Thanh toán qua MoMo
+                  </label>
+
+                  <div id="bankInfoBox" class="panel" style="background: rgba(255,255,255,0.04); box-shadow:none; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); margin-top: 10px; display:none;">
+                    <div class="subtext" style="margin:0; font-weight:800;">
+                      Thông tin mẫu để chuyển khoản:
+                    </div>
+                    <div class="pill" style="margin-top:8px; justify-self:start;">Số tài khoản: 0123456789</div>
+                    <div class="pill" style="justify-self:start;">Ngân hàng: Ngân hàng TMCP Demo</div>
+                    <div class="pill" style="justify-self:start;">Nội dung: Đơn hàng Nhóm 16</div>
+                  </div>
+
+                  <div id="momoInfoBox" class="panel" style="background: rgba(255,255,255,0.04); box-shadow:none; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); margin-top: 10px; display:none;">
+                    <div class="subtext" style="margin:0; font-weight:800;">
+                      Thông tin mẫu để thanh toán MoMo:
+                    </div>
+                    <div class="pill" style="margin-top:8px; justify-self:start;">Số điện thoại: 09xxxxxxxx</div>
+                    <div class="pill" style="justify-self:start;">Nội dung: Đơn hàng Nhóm 16</div>
+                  </div>
+
+                  <div id="qrBox" class="panel" style="background: rgba(255,255,255,0.04); box-shadow:none; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); margin-top: 10px; display:none;">
+                    <div class="subtext" style="margin:0; font-weight:800;">
+                      Mã QR thanh toán (Chuyển khoản / MoMo)
+                    </div>
+                    <div style="height:10px;"></div>
+                    <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
+                      <img id="qrImg" alt="QR thanh toán" style="width:220px; height:220px; object-fit:contain; border-radius:14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.15);" />
+                      <div class="pill" style="padding:8px 12px; font-weight:900;">
+                        Thành tiền: <span id="qrTotalText">0 ₫</span>
+                      </div>
+                      <div class="subtext" style="margin:0; font-weight:800;">
+                        Mở app ngân hàng và quét mã.
+                      </div>
+                    </div>
+                  </div>
+
+                  <button class="btn btn-primary" type="submit" style="width:100%; margin-top:12px;">Hoàn tất đặt hàng</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel" style="background: rgba(255, 255, 255, 0.04); box-shadow:none;">
+              <div class="panel-inner">
+                <h2 class="page-title" style="font-size:16px;">Tóm tắt đơn</h2>
+                <div class="form" style="gap: 10px;">
+                  <div id="orderItems" class="form" style="gap: 10px;"></div>
+
+                  <div class="field">
+                    <div class="label">Mã giảm giá</div>
+                    <input id="discountCodeInput" class="input" placeholder="Ví dụ: GIA10 / FREESHIP" />
+                    <button id="applyDiscountBtn" class="btn btn-secondary" type="button" style="width:100%;">Áp dụng</button>
+                    <p id="discountHint" class="subtext" style="margin:0;"></p>
+                  </div>
+
+                  <div class="label" style="margin:0;">Phí vận chuyển</div>
+                  <div id="shippingFeeText" class="pill" style="justify-self:start;">30.000 ₫</div>
+
+                  <div class="label" style="margin:0;">Tạm tính</div>
+                  <div id="subtotalText" class="pill" style="justify-self:start;">0 ₫</div>
+
+                  <div class="label" style="margin:0;">Giảm giá</div>
+                  <div id="discountAmountText" class="pill" style="justify-self:start;">0 ₫</div>
+
+                  <div class="label" style="margin:0;">Tổng cộng</div>
+                  <div id="totalText" class="pill" style="justify-self:start;">0 ₫</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="src/js/pages/checkout.js"></script>
+  </body>
+</html>
+
